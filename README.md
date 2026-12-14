@@ -78,7 +78,7 @@ npm run test:production
 2. `.github/workflows/pages.yml` を含めて main に反映します。すでに反映済みなら [Actions → Publish After the Rain](https://github.com/black12-tech/after-the-rain/actions/workflows/pages.yml) で **Run workflow** を選びます。以後は main への push で更新されます。
 3. deploy が成功したら、ジョブに表示された URL で起動を確認してください。標準の公開先は `https://black12-tech.github.io/after-the-rain/` です。
 
-Vite の base は `./` です。ワークフローは Node.js 22 でビルドし、dist のみを公開します。Pages の設定にはリポジトリ管理権限が必要です。この制作環境では連携アプリによる Pages 有効化が HTTP 403 となり、公開 URL は未検証です。
+Vite の base は `./` です。ワークフローは Node.js 22 でビルドし、dist のみを公開します。Pages が未設定の場合はビルド成果物を保存して警告を表示し、公開ジョブをスキップします。Pages の設定にはリポジトリ管理権限が必要です。この制作環境では連携アプリによる Pages 有効化が HTTP 403 となり、公開 URL は未検証です。
 
 ## 既知の制約と次の改善
 

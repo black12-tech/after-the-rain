@@ -16,6 +16,8 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      publish: ${{ steps.pages.outputs.publish }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -24,12 +26,30 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
-      - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
+      - name: Check Pages configuration
+        id: pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          code=$(curl -sS -o site.json -w '%{http_code}' \
+            -H "Authorization: Bearer $GH_TOKEN" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/pages")
+          case "$code" in
+            200) mode=$(jq -r .build_type site.json) ;;
+            404) mode=disabled ;;
+            *) echo "::error::Pages API returned HTTP $code"; exit 1 ;;
+          esac
+          if [ "$mode" = workflow ]; then
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::Deployment skipped. Select GitHub Actions in Settings > Pages, then run this workflow again."
+            echo "The build is available as an artifact. [Enable GitHub Actions in Pages]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/settings/pages) to deploy." >> "$GITHUB_STEP_SUMMARY"
+          fi
   deploy:
     needs: build
+    if: needs.build.outputs.publish == 'true'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
