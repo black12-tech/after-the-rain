@@ -1,0 +1,68 @@
+:root{color-scheme:dark;--margin:clamp(22px,3vw,54px);--line:1px solid #fffcf245}
+*{box-sizing:border-box;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#101316;color:#fffcf4;font:14px Arial,sans-serif;overflow:hidden;overscroll-behavior:none}
+canvas,main,#loading{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
+canvas{cursor:grab}
+canvas:active{cursor:grabbing}
+main{pointer-events:none;text-shadow:0 2px 10px #000a;transition:opacity .36s;background:linear-gradient(#0d111c6e,transparent 22%,transparent 74%,#060a136e)}
+#loading{background:#12161f;display:grid;place-items:center;transition:opacity .7s;pointer-events:none}
+#loading span{width:96px;height:1px;background:#ffffff38;overflow:hidden}
+#loading span:before{content:'';display:block;height:100%;background:white;animation:pulse 1.6s infinite ease-in-out}
+@keyframes pulse{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+.ready #loading,.clean main{opacity:0}
+header,nav,footer{position:absolute;top:calc(var(--margin) + env(safe-area-inset-top))}
+header,footer{left:calc(var(--margin) + env(safe-area-inset-left))}
+h1{font:normal clamp(21px,2.05vw,36px)/1.1 'Times New Roman',serif;letter-spacing:.17em;margin:0}
+p{display:flex;align-items:center;gap:13px;font:12px 'Yu Mincho','Noto Serif CJK JP',serif;letter-spacing:.38em;margin:12px 0 0}
+p:before{content:'';width:32px;height:1px;background:#ffdfa5}
+nav,footer,button,.help,.help div,kbd{display:flex;align-items:center}
+nav,footer{right:calc(var(--margin) + env(safe-area-inset-right));gap:10px}
+button,#choices,#stick{background:#10161d59;border:var(--line);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);color:inherit}
+button,kbd{justify-content:center}
+button{font:inherit;border-radius:32px;pointer-events:auto;height:42px;min-width:42px;cursor:pointer;transition:background .2s}
+button:hover,button[aria-expanded=true]{background:#ffffff35}
+.clean button, .clean #stick{pointer-events:none}
+svg{width:19px;height:19px;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;fill:none}
+#quality{padding:0 14px 0 16px;gap:9px;font-size:13px}
+.signal{width:16px;stroke-width:2.6}
+.down{width:14px;stroke-width:2}
+#choices{position:absolute;top:50px;left:0;min-width:110px;border-radius:17px;overflow:hidden;background:#151923ad}
+#choices button{border:none;background:none;border-radius:0;width:100%;justify-content:space-between;padding:0 16px;font-size:13px}
+#choices button:hover{background:#ffffff20}
+#choices button[aria-pressed=true]:after{content:'✓'}
+footer{top:auto;bottom:calc(var(--margin) + env(safe-area-inset-bottom));justify-content:space-between}
+#cinema{height:48px;gap:10px;padding:0 22px 0 17px;font-size:14px;letter-spacing:.03em}
+#cinema svg{fill:currentColor;width:18px}
+.help{font-size:13px;letter-spacing:.03em;gap:25px}
+.help div{gap:4px}
+.help span{margin-left:6px}
+kbd{width:24px;height:24px;font:11px Arial,sans-serif;background:#10151e42;border:1px solid #ffffff89;border-radius:5px}
+#stick{display:none}
+@media(pointer:coarse),(max-width:750px){
+  :root{--margin:20px}
+  h1{font-size:18px;letter-spacing:.12em}
+  p{font-size:10px;margin-top:7px;gap:7px}
+  p:before{width:19px}
+  .help,.signal{display:none}
+  button{height:36px;min-width:36px}
+  #quality{gap:3px;font-size:12px;padding:0 10px}
+  nav{gap:6px}
+  #choices{top:43px}
+  #cinema{height:40px;font-size:12px;padding:0 15px 0 12px;gap:6px}
+}
+@media(pointer:coarse){
+  #stick{position:absolute;display:grid;place-items:center;bottom:calc(4vh + env(safe-area-inset-bottom));left:calc(7vw + env(safe-area-inset-left));width:102px;height:102px;border-radius:50%;pointer-events:auto;touch-action:none;background:#0b0e172b;backdrop-filter:none}
+  #stick i{border-radius:100%;width:42px;height:42px;background:#fff5;border:var(--line)}
+  footer{justify-content:flex-end}
+  .tour #stick{display:none}
+}
+@media(max-width:395px){:root{--margin:13px}h1{font-size:15px}nav{gap:4px}}
+@media(max-width:345px){h1{font-size:13px}#quality{padding:0 5px}}
+[hidden]{display:none!important}
+
+body{height:100dvh}
+#loading img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+#loading div{position:absolute;bottom:9%;font:10px Arial,sans-serif;letter-spacing:.25em;padding:11px 16px;text-align:center;border-radius:10px;background:#10161daf}
+#loading span{display:block;margin-top:8px}
+body:not(.ready) nav,body:not(.ready) footer,body:not(.ready) #stick{visibility:hidden}
+.ready #loading{visibility:hidden;transition:opacity .55s,visibility 0s .56s}
